@@ -5,6 +5,7 @@ import express from 'express';
 import cron from 'node-cron';
 
 import config from './config/application.js';
+import { isFeatureEnabled } from './config/bot.js';
 import { initializeDatabase } from './utils/database.js';
 import { getGuildConfig } from './services/config/guildConfig.js';
 import { getServerCounters, saveServerCounters, updateCounter } from './services/serverstatsService.js';
@@ -249,7 +250,9 @@ class TitanBot extends Client {
 
   setupCronJobs() {
     cron.schedule('0 6 * * *', runSafeTask('birthday_check', () => checkBirthdays(this)));
-    cron.schedule('* * * * *', runSafeTask('giveaway_check', () => checkGiveaways(this)));
+    if (isFeatureEnabled('giveaways')) {
+      cron.schedule('* * * * *', runSafeTask('giveaway_check', () => checkGiveaways(this)));
+    }
     cron.schedule('*/15 * * * *', runSafeTask('counter_update', () => this.updateAllCounters()));
   }
 

@@ -1,5 +1,5 @@
 import { Events, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
-import { getColor, botConfig } from '../config/bot.js';
+import { getColor, botConfig, isFeatureEnabled } from '../config/bot.js';
 import { getWelcomeConfig, getUserApplications, deleteApplication } from '../utils/database.js';
 import { formatWelcomeMessage } from '../utils/welcome.js';
 import { logEvent, EVENT_TYPES } from '../services/loggingService.js';
@@ -16,7 +16,9 @@ export default {
     try {
         const { guild, user } = member;
         
-        const welcomeConfig = await getWelcomeConfig(member.client, guild.id);
+        const welcomeConfig = isFeatureEnabled('welcome')
+            ? await getWelcomeConfig(member.client, guild.id)
+            : null;
         
         const goodbyeChannelId = welcomeConfig?.goodbyeChannelId;
 

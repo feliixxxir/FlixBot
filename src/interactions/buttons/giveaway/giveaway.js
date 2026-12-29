@@ -4,11 +4,12 @@ import {
   giveawayRerollHandler,
   giveawayViewHandler,
 } from '../../../handlers/giveawayButtons.js';
+import { whenFeatureEnabled } from '../../../utils/featureGate.js';
 
 function fromCustomId(handler) {
   return {
     name: handler.customId,
-    execute: handler.execute,
+    execute: whenFeatureEnabled('giveaways', handler.execute),
   };
 }
 

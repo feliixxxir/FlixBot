@@ -13,6 +13,8 @@ import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 
+import { isCommandCategoryEnabled } from '../../config/bot.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -54,7 +56,7 @@ export async function createInitialHelpMenu(client) {
     const categoryDirs = (
         await fs.readdir(commandsPath, { withFileTypes: true })
     )
-        .filter((dirent) => dirent.isDirectory())
+        .filter((dirent) => dirent.isDirectory() && isCommandCategoryEnabled(dirent.name))
         .map((dirent) => dirent.name)
         .sort();
 
