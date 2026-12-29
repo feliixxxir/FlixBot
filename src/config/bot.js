@@ -214,10 +214,10 @@ export const botConfig = {
   // =========================
   tickets: {
     // Category ID where new tickets are created (null = no forced category).
-    defaultCategory: null,
+    defaultCategory: "ꨄ-tickets-ꨄ",
 
     // Role IDs allowed to manage/support tickets.
-    supportRoles: [],
+    supportRoles: [1578896431555547156], [1578897049800151160], [1578897049800151160]
 
     // Priority options users/staff can assign.
     priorities: {
@@ -441,6 +441,7 @@ export const botConfig = {
       "I am missing required permissions to perform this action.",
     commandDisabled: "This command has been disabled.",
     maintenanceMode: "The bot is currently in maintenance mode.",
+  
   },
 
   // =========================
@@ -647,5 +648,18 @@ export function getRandomColor() {
   );
   return colors[Math.floor(Math.random() * colors.length)];
 }
+
+const AUTO_DELETE_CHANNEL_ID = "1587596469505097879";
+const DELETE_AFTER_MS = 60_000; // 60 seconds
+
+client.on("messageCreate", async (message) => {
+  if (message.channelId !== AUTO_DELETE_CHANNEL_ID) return;
+  if (message.author.bot) return; // remove this line if bot messages should be deleted too
+
+  setTimeout(() => {
+    message.delete().catch(() => {});
+  }, DELETE_AFTER_MS);
+});
+
 
 export default botConfig;
