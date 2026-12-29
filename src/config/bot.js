@@ -454,7 +454,7 @@ export const botConfig = {
     leveling: false,
     moderation: true,
     logging: true,
-    welcome: true,
+    welcome: false,
 
     // Community engagement systems.
     tickets: true,

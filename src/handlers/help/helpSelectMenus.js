@@ -7,6 +7,8 @@ import { Collection, ActionRowBuilder, MessageFlags } from 'discord.js';
 import { logger } from '../../utils/logger.js';
 import { handleInteractionError } from '../../utils/errorHandler.js';
 
+import { isCommandCategoryEnabled } from '../../config/bot.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -246,7 +248,7 @@ export async function createAllCommandsMenu(page = 1, client) {
     const categoryDirs = (
         await fs.readdir(commandsPath, { withFileTypes: true })
     )
-        .filter((dirent) => dirent.isDirectory())
+        .filter((dirent) => dirent.isDirectory() && isCommandCategoryEnabled(dirent.name))
         .map((dirent) => dirent.name)
         .sort();
 

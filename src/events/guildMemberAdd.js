@@ -1,5 +1,5 @@
 import { Events, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
-import { getColor, botConfig } from '../config/bot.js';
+import { getColor, botConfig, isFeatureEnabled } from '../config/bot.js';
 import { getGuildConfig } from '../services/config/guildConfig.js';
 import { getWelcomeConfig } from '../utils/database.js';
 import { formatWelcomeMessage } from '../utils/welcome.js';
@@ -18,7 +18,9 @@ export default {
         
         const config = await getGuildConfig(member.client, guild.id);
         
-        const welcomeConfig = await getWelcomeConfig(member.client, guild.id);
+        const welcomeConfig = isFeatureEnabled('welcome')
+            ? await getWelcomeConfig(member.client, guild.id)
+            : null;
         
         const welcomeChannelId = welcomeConfig?.channelId;
 
@@ -100,7 +102,7 @@ export default {
             }
         }
         
-        if (config?.verification?.enabled || config?.verification?.autoVerify?.enabled) {
+        if (isFeatureEnabled('verification') && (config?.verification?.enabled || config?.verification?.autoVerify?.enabled)) {
             await handleVerification(member, guild, config.verification, member.client);
         }
 
