@@ -11,7 +11,7 @@ export const botConfig = {
   // - "invisible" = appears offline
   presence: {
     // Current online state shown on Discord.
-    status: "online",
+    status: "dnd",
 
     // Activity lines shown under the bot name.
     // `type` number mapping from Discord:
@@ -23,9 +23,9 @@ export const botConfig = {
     // 5 = Competing
     activities: [
       {
-        name: "Custom Status", // required by Discord API, not shown in the client
-        state: "stalking",     // this is what people actually see
-        type: 4,               // Custom
+        name: "huh?", // required by Discord API, not shown in the client
+        state: "huh?",     // this is what people actually see
+        type: 2,               // Custom
       },
     ],
   },
@@ -325,10 +325,10 @@ export const botConfig = {
       // Allowed safety limits for account-age requirements.
       // 1 = minimum day, 365 = maximum days.
       minAccountAge: 1,
-      maxAccountAge: 365,
+  
 
       // If true, user receives a DM after verification.
-      sendDMNotification: true,
+      sendDMNotification: false,
 
       // Human-readable descriptions for each criteria mode.
       criteria: {
@@ -378,7 +378,7 @@ export const botConfig = {
     defaultGoodbyeMessage:
       "{user} has left the server. We now have {memberCount} members.",
     // Channel ID for welcome messages.
-    defaultWelcomeChannel: null,
+    defaultWelcomeChannel: ,
     // Channel ID for goodbye messages.
     defaultGoodbyeChannel: null,
   },
